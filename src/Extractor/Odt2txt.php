@@ -33,7 +33,7 @@ class Odt2txt implements ExtractorInterface
         if (false === $commandPath) {
             return false;
         }
-        $commandArgs = [$commandPath, '--encoding=UTF-8', $filePath];
+        $commandArgs = [$commandPath, '--encoding=UTF-8', escapeshellarg($filePath)];
         $command = implode(' ', $commandArgs);
         return $this->cli->execute($command);
     }

@@ -338,7 +338,9 @@ class Module extends AbstractModule
             foreach ($mediaValues->matching($criteria) as $mediaValueTextProperty) {
                 if ('clear' === $action) {
                     $mediaValues->removeElement($mediaValueTextProperty);
-                } else {
+                } elseif ($media->isPublic() && $mediaValueTextProperty->getIsPublic()) {
+                    // The item's text is public unless someone marks it
+                    // private, so it takes only public text of public media.
                     $itemTexts[] = $mediaValueTextProperty->getValue();
                 }
             }
@@ -399,10 +401,17 @@ class Module extends AbstractModule
      */
     public function getTextProperty()
     {
-        if (isset($this->textProperty)) {
-            return $this->textProperty;
+        if (false === $this->textProperty) {
+            return false;
         }
         $entityManager = $this->getServiceLocator()->get('Omeka\EntityManager');
+        // A batch job detaches the entities it loaded after each batch. A
+        // detached property no longer matches the property of the values, so
+        // an item's existing text would not be found and replaced. Use the
+        // cached property only while it is still managed.
+        if (isset($this->textProperty) && $entityManager->contains($this->textProperty)) {
+            return $this->textProperty;
+        }
         $textProperty = $entityManager->createQuery('
             SELECT p FROM Omeka\Entity\Property p
             JOIN p.vocabulary v
