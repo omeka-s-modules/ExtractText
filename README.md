@@ -6,7 +6,7 @@ This module has the following features:
 
 - The module adds an "extracted text" property where it sets extracted text to media and items.
 - When adding a media, the module will automatically extract text from the file and set the text to the media.
-- When adding or editing an item, the module will automatically aggregate the media text (in order) and set the text to the item.
+- When adding or editing an item, the module will automatically aggregate the public text of its public media (in order) and set the text to the item.
 - When editing an item or batch editing items, the user can choose to refresh or clear the extracted text.
 - When editing a media, the user can choose to refresh or clear the extracted text.
 - On the module configuration page, the user can:
@@ -59,7 +59,7 @@ Used to extract text from image files (OCR). Requires [tesseract](https://tesser
 - TXT (text/plain)
 - XML (application/xml)
 
-Images files are supported by tesseract if compiled with the [required libraries](https://tesseract-ocr.github.io/tessdoc/InputFormats.html):
+Image files are supported by tesseract if compiled with the [required libraries](https://tesseract-ocr.github.io/tessdoc/InputFormats.html):
 
 - BMP (image/bmp)
 - GIF (image/gif)
